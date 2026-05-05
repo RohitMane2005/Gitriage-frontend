@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Night + Kiwi palette ─────────────────────────────────── */
+  --color-primary: #89E900;
+  --color-primary-hover: #7ad000;
+  --color-primary-dim: rgba(137, 233, 0, 0.15);
+  --color-dark-bg: #222222;
+  --color-dark-surface: #1a1a1a;
+  --color-dark-card: #2a2a2a;
+  --color-dark-text: #f0f0f0;
+  --color-text-muted: #999999;
+  --color-border: rgba(137, 233, 0, 0.12);
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-success: #10b981;
+}
+
+/* ─── Base ─────────────────────────────────────────────────── */
+
+body {
+  background-color: #1a1a1a;
+  color: #f0f0f0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* ─── Glass panel (Night + Kiwi edition) ───────────────────── */
+
+.glass-panel {
+  background-color: rgba(42, 42, 42, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(137, 233, 0, 0.08);
+  border-radius: 1rem;
+  box-shadow:
+    0 0 0 1px rgba(137, 233, 0, 0.04),
+    0 20px 40px -12px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel:hover {
+  border-color: rgba(137, 233, 0, 0.15);
+  box-shadow:
+    0 0 0 1px rgba(137, 233, 0, 0.08),
+    0 24px 48px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Gradient text (Kiwi glow) ────────────────────────────── */
+
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, #89E900 0%, #b8ff4a 50%, #5aad00 100%);
+}
+
+/* ─── Kiwi button ──────────────────────────────────────────── */
+
+.btn-kiwi {
+  background: linear-gradient(135deg, #89E900, #6bc200);
+  color: #111111;
+  font-weight: 700;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(137, 233, 0, 0.25);
+}
+
+.btn-kiwi:hover {
+  background: linear-gradient(135deg, #9dff1a, #7ad000);
+  box-shadow: 0 6px 20px rgba(137, 233, 0, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-kiwi:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ─── Input fields ─────────────────────────────────────────── */
+
+.input-dark {
+  background-color: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #f0f0f0;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-dark::placeholder {
+  color: #666666;
+}
+
+.input-dark:focus {
+  border-color: #89E900;
+  box-shadow: 0 0 0 3px rgba(137, 233, 0, 0.1);
+}
+
+/* ─── Scrollbar (themed) ───────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444444;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #89E900;
+}
+
+/* ─── Kiwi glow animation ─────────────────────────────────── */
+
+@keyframes kiwi-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(137, 233, 0, 0.3); }
+  50% { box-shadow: 0 0 20px 4px rgba(137, 233, 0, 0.15); }
+}
+
+.kiwi-pulse {
+  animation: kiwi-pulse 2s ease-in-out infinite;
+}
